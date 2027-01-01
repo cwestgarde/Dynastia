@@ -156,5 +156,6 @@
   .guide dl > div { grid-template-columns: 1fr; gap: 0.1rem; }
   .closer__side, .closer__low { grid-column: 1 / -1; }
   .closer__low { margin-top: 2rem; }
-  .masthead__cta { padding-inline: 0.9rem; }
+  .masthead { gap: 1rem; }
+  .masthead__cta { padding-inline: 0.9rem; white-space: nowrap; }
 }
