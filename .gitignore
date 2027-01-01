@@ -1,0 +1,53 @@
+# Dependencies and builds
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+.vite/
+.wrangler/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.local
+*.pem
+*.key
+*.p12
+
+# Real family data. Only the invented test family is allowed in.
+*.ged
+*.gedcom
+*.gdz
+!tests/fixtures/*.ged
+family-tree*.json
+family-tree*.pdf
+family-tree*.png
+family-tree*.svg
+
+# Proofs, screenshots and test output
+artifacts/
+test-results/
+playwright-report/
+blob-report/
+coverage/
+
+# Logs
+logs/
+*.log
+
+# Python, used by scripts/build-fonts.py
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors and systems
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.cursor/
+*.sw?
+.DS_Store
+Thumbs.db

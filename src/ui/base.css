@@ -1,0 +1,93 @@
+@font-face { font-family: 'Display'; src: url('/fonts/web/display.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Display'; src: url('/fonts/web/display-italic.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Sans'; src: url('/fonts/web/sans.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Sans'; src: url('/fonts/web/sans-semibold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+:root {
+  --parchment: #f6f2e9;
+  --ivory: #fcfaf5;
+  --linen: #e7e1d5;
+  --linen-deep: #d9d0bf;
+  --forest: #183c30;
+  --forest-deep: #112c23;
+  --sage: #84977d;
+  --moss: #4d6350;
+  --brass: #aa8954;
+  /* Brass is for ornament. Lettering uses this darker relation, which passes AA. */
+  --brass-ink: #7a5d2e;
+  --ink: #252d28;
+  --ink-soft: #545c54;
+  --error: #8a2f24;
+  --display: 'Display', 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease: cubic-bezier(0.25, 0.1, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, p, ol, ul, figure, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.08; letter-spacing: -0.012em; text-wrap: balance; }
+p { text-wrap: pretty; }
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; border-radius: 2px; }
+::selection { background: #cfd8c2; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 3.25rem; padding: 0.7rem 1.6rem;
+  border: 1px solid var(--forest); border-radius: 3px;
+  background: var(--forest); color: var(--ivory);
+  font-weight: 600; text-decoration: none; line-height: 1.2;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.button:hover { background: #23523f; border-color: #23523f; }
+.button:disabled { background: var(--linen-deep); border-color: var(--linen-deep); color: var(--ink-soft); cursor: default; }
+.button--quiet { background: transparent; color: var(--forest); border-color: color-mix(in srgb, var(--forest) 45%, transparent); }
+.button--quiet:hover { background: color-mix(in srgb, var(--forest) 8%, transparent); border-color: var(--forest); color: var(--forest); }
+.link { background: none; border: 0; padding: 0.35rem 0; color: var(--forest); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; text-decoration-color: var(--brass); }
+.link:hover { text-decoration-thickness: 2px; }
+
+.wordmark { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--display); font-size: 1.85rem; line-height: 1; text-decoration: none; color: var(--forest); letter-spacing: 0.005em; }
+.wordmark img { width: 2.5rem; height: 2.5rem; margin-top: -0.2rem; }
+
+/* --- A picture frame with mitred corners -------------------------------- */
+.frame { --rail: 2.7%; --a: #5d4630; --b: #3d2c1d; --c: #7a5f43; --d: #33241a; position: relative; container-type: inline-size; }
+.frame--oak { --a: #b8946a; --b: #96744c; --c: #caa97f; --d: #7c5e3b; }
+.frame--black { --a: #34322f; --b: #1f1e1c; --c: #4a4743; --d: #161513; }
+.frame--gilt { --a: #b99a5d; --b: #91733c; --c: #d8bd83; --d: #765b2c; }
+.frame__body {
+  position: relative; padding: var(--rail); background: var(--b);
+  box-shadow: 0 1px 1px rgb(40 30 18 / 0.35), 0 0.5cqw 0.9cqw rgb(40 30 18 / 0.22), 0.6cqw 2.2cqw 3cqw rgb(40 30 18 / 0.2), 1.6cqw 5cqw 8cqw rgb(40 30 18 / 0.2);
+}
+.frame__rail { position: absolute; inset: 0; pointer-events: none; }
+.frame__rail--top { background: linear-gradient(to bottom, var(--c), var(--a) calc(var(--rail) * 0.42), var(--b)); background-size: 100% 3.6cqw; background-repeat: no-repeat; clip-path: polygon(0 0, 100% 0, calc(100% - 2.7cqw) 2.7cqw, 2.7cqw 2.7cqw); }
+.frame__rail--left { background: linear-gradient(to right, var(--c), var(--a) 1.1cqw, var(--b) 2.7cqw); clip-path: polygon(0 0, 2.7cqw 2.7cqw, 2.7cqw calc(100% - 2.7cqw), 0 100%); }
+.frame__rail--right { background: linear-gradient(to left, var(--d), var(--b) 1.1cqw, var(--a) 2.7cqw); clip-path: polygon(100% 0, 100% 100%, calc(100% - 2.7cqw) calc(100% - 2.7cqw), calc(100% - 2.7cqw) 2.7cqw); }
+.frame__rail--bottom { background: linear-gradient(to top, var(--d), var(--b) 1.1cqw, var(--a) 2.7cqw); clip-path: polygon(0 100%, 2.7cqw calc(100% - 2.7cqw), calc(100% - 2.7cqw) calc(100% - 2.7cqw), 100% 100%); }
+.frame__art { position: relative; background: #fff; overflow: hidden; }
+.frame__art > img { width: 100%; height: auto; }
+/* The frame's own shadow falls on the paper; a little room light rests on top. */
+.frame__art::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0.35cqw 0.5cqw 0.9cqw rgb(35 25 12 / 0.34), inset 0 0 0.25cqw rgb(35 25 12 / 0.4);
+  background: linear-gradient(112deg, rgb(255 252 240 / 0.13) 0%, rgb(255 252 240 / 0.02) 34%, transparent 50%, rgb(30 24 14 / 0.05) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
