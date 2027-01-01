@@ -1,5 +1,7 @@
 # Dynastia
 
+[![CI](https://github.com/cwestgarde/Dynastia/actions/workflows/ci.yml/badge.svg)](https://github.com/cwestgarde/Dynastia/actions/workflows/ci.yml)
+
 A family tree studio. It reads a family history file in the browser and draws a framed print from it: six original designs, 24 × 18 in or A2, as a one-page vector PDF.
 
 There is no account, database, payment code or paid service. Family data is parsed, drawn and exported on the visitor's own device, and the page's content security policy blocks requests to other sites.
@@ -10,13 +12,25 @@ There is no account, database, payment code or paid service. Family data is pars
 npm install          # npm 10.9 can fail here; use `npx npm@11 install`
 npm run dev
 npm test             # engine, file reader, saved posters, print files
-npm run test:e2e     # the studio in a real browser
+npm run test:e2e     # the studio in Chromium, Firefox and WebKit
 npm run typecheck && npm run lint && npm run build
 npm run proof -- botanical celestial --gens=4 --a2   # write proofs to artifacts/
 npm run build:art    # redraw every picture on the website from the engine
 ```
 
 `scripts/build-fonts.py` rebuilds `public/fonts` from Google Fonts. It needs `fonttools` and `brotli`.
+
+## Testing
+
+| Tool | What it checks |
+| --- | --- |
+| [Vitest](https://vitest.dev) | Poster layouts, the family file reader, privacy masking, saved posters and the finished PDFs |
+| [Playwright](https://playwright.dev) | The whole site in Chromium, Firefox and WebKit (Safari's engine): import, editing, downloads, error messages, phone width, and that no family data is sent or stored |
+| TypeScript and [oxlint](https://oxc.rs) | Types and common mistakes |
+
+Before the first Playwright run, install its browsers with `npx playwright install`.
+
+GitHub Actions runs all of this, plus a production build, on every pull request and every push to `main`. The workflow is [`.github/workflows/ci.yml`](.github/workflows/ci.yml). It does not deploy anything.
 
 ## How it fits together
 
