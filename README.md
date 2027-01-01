@@ -28,7 +28,7 @@ npm run build:art    # redraw every picture on the website from the engine
 | [Playwright](https://playwright.dev) | The whole site in Chromium, Firefox and WebKit (Safari's engine): import, editing, downloads, error messages, phone width, and that no family data is sent or stored |
 | TypeScript and [oxlint](https://oxc.rs) | Types and common mistakes |
 
-Before the first Playwright run, install its browsers with `npx playwright install`.
+Before the first Playwright run, install its browsers with `npx playwright install`. The browser tests build the site and run against that build, so they check what visitors get.
 
 GitHub Actions runs all of this, plus a production build, on every pull request and every push to `main`. The workflow is [`.github/workflows/ci.yml`](.github/workflows/ci.yml). It does not deploy anything.
 
